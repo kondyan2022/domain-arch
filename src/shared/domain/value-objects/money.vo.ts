@@ -1,10 +1,11 @@
 export class Money {
   private constructor(
     private readonly amount: number,
-    private readonly currency: string) {}
+    private readonly currency: string,
+  ) {}
 
   static create(amount: number, currency: string = 'USD'): Money {
-    if (amount <0) {
+    if (amount < 0) {
       throw new Error('Money amount cannot be negative');
     }
 
@@ -17,7 +18,11 @@ export class Money {
     return this.amount;
   }
 
-  getCurrency():string {
+  getCurrency(): string {
     return this.currency;
+  }
+
+  toCents() {
+    return Math.round(this.amount * 100);
   }
 }
