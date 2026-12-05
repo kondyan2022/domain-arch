@@ -11,6 +11,6 @@ export interface ProductFilters {
 
 export interface ProductRepository {
   save(product: Product): Promise<void>;
-  findById(id: ProductId): Promise<Product>;
+  findById(id: ProductId): Promise<Product | null>;
   findAll(filters: ProductFilters): Promise<Product[]>;
 }
