@@ -1,10 +1,21 @@
-import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CreateProductCommand } from '../application/use-cases/create-product/create-product.command';
 import { Product } from '../domain/entities/product.entity';
 import { ProductsResponseDto } from './dto/product-responce.dto';
 import { ListProductsQuery } from '../application/queries/list-products.query';
+import { GetProductQuery } from '../application/queries/get-product.query';
+import { DeleteProductCommand } from '../application/use-cases/delete-product/delete-product.command';
 
 @Controller('products')
 export class ProductsController {
@@ -43,5 +54,23 @@ export class ProductsController {
     );
 
     return products.map(ProductsResponseDto.fromDomain);
+  }
+
+  @Get(':id')
+  async findOne(
+    @Param('id', new ParseUUIDPipe()) id: string,
+  ): Promise<ProductsResponseDto> {
+    const product = await this.queryBus.execute<GetProductQuery, Product>(
+      new GetProductQuery(id),
+    );
+
+    return ProductsResponseDto.fromDomain(product);
+  }
+
+  @Delete(':id')
+  async remove(@Param('id', new ParseUUIDPipe()) id: string): Promise<void> {
+    await this.commandBus.execute<DeleteProductCommand, void>(
+      new DeleteProductCommand(id),
+    );
   }
 }
