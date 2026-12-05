@@ -12,14 +12,14 @@ export const products = pgTable('products', {
   id: uuid('id').primaryKey(),
   name: varchar('name', { length: 255 }).notNull(),
   description: text('description').notNull(),
-  sku: varchar('sku', { length: 100 }).notNull(),
+  sku: varchar('sku', { length: 100 }).unique().notNull(),
   priceAmount: integer('price_amount').notNull(),
   priceCurrency: varchar('price_currency', { length: 3 })
     .notNull()
     .default('USD'),
   stock: integer('stock_amount').notNull().default(0),
   isActive: boolean('is_active').notNull().default(true),
-  lowStockThreshold: integer('low_stock_threshhold').notNull().default(5),
+  lowStockThreshold: integer('low_stock_threshold').notNull().default(5),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });

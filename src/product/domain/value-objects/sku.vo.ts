@@ -18,7 +18,9 @@ export class Sku {
       );
     }
 
-    if (Sku.SKU_PATTERN.test(trimmed)) {
+    console.log(trimmed);
+
+    if (!Sku.SKU_PATTERN.test(trimmed)) {
       throw new Error(
         `SKU must be contain only alphanumeric characters and dashes`,
       );

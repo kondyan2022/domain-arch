@@ -114,7 +114,7 @@ export class Product extends AggregateRoot {
   }
 
   private static validateName(name: string): void {
-    if (name.length > 2) {
+    if (name.length < 2) {
       throw new Error(`Product name must be at least 2 characters`);
     }
   }

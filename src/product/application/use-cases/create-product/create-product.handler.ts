@@ -15,6 +15,7 @@ export class CreateProductHandler implements ICommandHandler<CreateProductComman
   ) {}
 
   async execute(command: CreateProductCommand): Promise<void> {
+    console.log(command);
     const product = Product.create(
       command.name,
       command.description,
