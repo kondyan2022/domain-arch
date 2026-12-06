@@ -35,11 +35,11 @@ export class Sku {
     return this.value === other.value;
   }
 
-  getValue() {
+  getValue(): string {
     return this.value;
   }
 
-  toString() {
+  toString(): string {
     return this.value;
   }
 }
