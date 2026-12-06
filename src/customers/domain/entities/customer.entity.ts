@@ -85,6 +85,10 @@ export class Customer extends AggregateRoot {
     return this._phone;
   }
 
+  getIsActive(): boolean {
+    return this._isActive;
+  }
+
   getCreatedAt(): Date {
     return this._createdAt;
   }
