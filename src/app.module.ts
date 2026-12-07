@@ -4,12 +4,14 @@ import { MongoModule } from './shared/infrastructure/database/mongodb/mongo.modu
 import { DrizzleModule } from './shared/infrastructure/database/postgres/drizzle.module';
 import { CqrsModule } from '@nestjs/cqrs';
 import { ProductsModule } from './product/product.module';
+import { CustomerModule } from './customers/customer.module';
 
 @Module({
   imports: [
     CqrsModule.forRoot(),
     ConfigModule.forRoot({ isGlobal: true }),
     ProductsModule,
+    CustomerModule,
     MongoModule,
     DrizzleModule,
   ],

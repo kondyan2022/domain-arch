@@ -2,7 +2,7 @@ import { Customer } from '../../domain/entities/customer.entity';
 import { CustomerId } from '../../domain/value-objects/customer-id.vo';
 import { Email } from '../../domain/value-objects/email.vo';
 
-export const CUSTOMERS_REPOSITORY = Symbol('CUSTOMERS_REPOSITORY');
+export const CUSTOMER_REPOSITORY = Symbol('CUSTOMERS_REPOSITORY');
 
 export interface CustomerRepositoryPort {
   save(customer: Customer): Promise<void>;
