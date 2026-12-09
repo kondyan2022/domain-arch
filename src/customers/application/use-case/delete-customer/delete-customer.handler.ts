@@ -12,7 +12,7 @@ import {
 } from '../../../../shared/domain/exception/application.exception';
 
 @CommandHandler(DeleteCustomerCommand)
-class DeleteCustomerHandler implements ICommandHandler<
+export class DeleteCustomerHandler implements ICommandHandler<
   DeleteCustomerCommand,
   void
 > {

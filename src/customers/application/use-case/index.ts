@@ -1,4 +1,4 @@
 import { RegisterCustomerHandler } from './register-customer/register-customer.handler';
-import { DeleteCustomerCommand } from './delete-customer/delete-customer.command';
+import { DeleteCustomerHandler } from './delete-customer/delete-customer.handler';
 
-export const CommandHandlers = [RegisterCustomerHandler, DeleteCustomerCommand];
+export const CommandHandlers = [RegisterCustomerHandler, DeleteCustomerHandler];

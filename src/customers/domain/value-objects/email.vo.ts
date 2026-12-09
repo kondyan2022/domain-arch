@@ -2,7 +2,7 @@ import { DomainException } from '../../../shared/domain/exception/domain.excepti
 
 export class Email {
   private static readonly EMAIL_PATTERN =
-    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2}$/;
+    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
   private readonly value: string;
 

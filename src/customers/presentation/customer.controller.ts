@@ -25,7 +25,7 @@ export class CustomerController {
 
   @Post()
   async register(@Body() dto: RegisterCustomerDto): Promise<void> {
-    await this.queryBus.execute<RegisterCustomerCommand, void>(
+    await this.commandBus.execute<RegisterCustomerCommand, void>(
       new RegisterCustomerCommand(
         dto.email,
         dto.firstName,
