@@ -4,9 +4,9 @@ import { DrizzleCustomerRepository } from './infrastructure/adapters/drizzle-cus
 import { CommandHandlers } from './application/use-case';
 import { QueryHandlers } from './application/queries/handlers';
 import { NOTIFICATION_SERVICE } from './application/ports/notification.port';
-import { ConsoleNotificationAdapter } from './infrastructure/adapters/console-notification.adapter';
 import { EventHandlers } from './application/events';
 import { CustomerController } from './presentation/customer.controller';
+import { NodemailerEmailAdapter } from './infrastructure/adapters/nodemailer-notification.adapter';
 
 @Module({
   controllers: [CustomerController],
@@ -15,7 +15,8 @@ import { CustomerController } from './presentation/customer.controller';
     ...QueryHandlers,
     ...EventHandlers,
     { provide: CUSTOMER_REPOSITORY, useClass: DrizzleCustomerRepository },
-    { provide: NOTIFICATION_SERVICE, useClass: ConsoleNotificationAdapter },
+    // { provide: NOTIFICATION_SERVICE, useClass: ConsoleNotificationAdapter },
+    { provide: NOTIFICATION_SERVICE, useClass: NodemailerEmailAdapter },
   ],
 })
 export class CustomerModule {}
