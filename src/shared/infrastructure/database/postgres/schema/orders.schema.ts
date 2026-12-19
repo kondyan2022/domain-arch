@@ -9,6 +9,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { customers } from './customers.schema';
 import { products } from './products.schema';
+import { relations } from 'drizzle-orm';
 
 export const orderStatusEnum = pgEnum('order_status', [
   'pending',
@@ -58,3 +59,11 @@ export const orderItems = pgTable('order_items', {
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });
+
+export const ordersRelations = relations(orders, ({ many }) => ({
+  items: many(orderItems),
+}));
+
+export const orderItemsRelations = relations(orderItems, ({ one }) => ({
+  order: one(orders, { fields: [orderItems.orderId], references: [orders.id] }),
+}));
