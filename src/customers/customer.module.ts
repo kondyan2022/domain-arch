@@ -18,6 +18,6 @@ import { NodemailerEmailAdapter } from './infrastructure/adapters/nodemailer-not
     // { provide: NOTIFICATION_SERVICE, useClass: ConsoleNotificationAdapter },
     { provide: NOTIFICATION_SERVICE, useClass: NodemailerEmailAdapter },
   ],
-  exports: [CUSTOMER_REPOSITORY],
+  exports: [CUSTOMER_REPOSITORY, NOTIFICATION_SERVICE],
 })
 export class CustomerModule {}
