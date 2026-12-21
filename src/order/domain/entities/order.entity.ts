@@ -6,6 +6,7 @@ import { ShippingAddress } from '../value-objects/shipping-address.vo';
 import { DomainException } from '../../../shared/domain/exception/domain.exception';
 import { Money } from '../../../shared/domain/value-objects/money.vo';
 import { OrderPlacedEvent } from '../events/order-placed.event';
+import { OrderConfirmedEvent } from '../events/order-confirmed.event';
 
 interface OrderProps {
   id: OrderId;
@@ -129,5 +130,20 @@ export class Order extends AggregateRoot {
 
   get updatedAt(): Date {
     return this._updatedAt;
+  }
+
+  confirm() {
+    this._status = this._status.confirm();
+    this._updatedAt = new Date();
+
+    this.apply(
+      new OrderConfirmedEvent(this._id.getValue(), this._customerId, {
+        street: this._shippingAddress.street,
+        city: this._shippingAddress.city,
+        state: this._shippingAddress.state,
+        zipCode: this._shippingAddress.zipCode,
+        country: this._shippingAddress.country,
+      }),
+    );
   }
 }
