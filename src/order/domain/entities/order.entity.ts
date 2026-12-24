@@ -8,6 +8,7 @@ import { Money } from '../../../shared/domain/value-objects/money.vo';
 import { OrderPlacedEvent } from '../events/order-placed.event';
 import { OrderConfirmedEvent } from '../events/order-confirmed.event';
 import { OrderShippedEvent } from '../events/order-shipped.event';
+import { OrderDeliveredEvent } from '../events/order-delivered.event';
 
 interface OrderProps {
   id: OrderId;
@@ -163,6 +164,15 @@ export class Order extends AggregateRoot {
         this._trackingNumber,
         this._customerId.toString(),
       ),
+    );
+  }
+
+  deliver() {
+    this._status = this._status.deliver();
+    this._updatedAt = new Date();
+
+    this.apply(
+      new OrderDeliveredEvent(this._id.getValue(), this._customerId.toString()),
     );
   }
 }
